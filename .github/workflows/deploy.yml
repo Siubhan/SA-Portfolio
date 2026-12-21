@@ -16,10 +16,12 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+        working-directory: portfolio
       - run: npm run build
+        working-directory: portfolio
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: portfolio/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
