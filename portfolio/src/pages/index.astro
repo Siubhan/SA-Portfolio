@@ -35,6 +35,32 @@ const theses: Record<string,string[]>={
 "2024":["ВКР «Разработка информационной системы поддержки рабочих процессов предприятий-поставщиков».","Bachelor’s thesis on developing a web-based information system to support supplier workflows."],
 "2019":["Контроль доступа и учёт рабочего времени по QR-кодам сотрудников.","Diploma project on employee access control and time tracking using QR codes."]};
 const education=[['2026','Магистратура','Master’s degree','Корпоративные информационные системы управления','Corporate information systems management','ДВФУ','FEFU'],['2024','Бакалавриат','Bachelor’s degree','Программная инженерия','Software engineering','ДВФУ','FEFU'],['2019','Младший специалист','Junior specialist diploma','Разработка программного обеспечения · техник-программист','Software development · programmer technician','Колледж информационных систем и технологий КНЭУ имени Вадима Гетьмана, Киев','College of Information Systems and Technologies, Vadym Hetman KNEU, Kyiv']];
+const cases = [
+  [
+    "MedRoute",
+    "Интеграция двух независимых МИС: направления, запись пациента в партнёрскую организацию и обмен результатами.",
+    "Integration of independent medical information systems: referrals, booking with partner organisations and exchange of examination results.",
+    "BPMN · ERD · OpenAPI · PostgreSQL",
+    "https://github.com/Siubhan/MedRoute",
+    "1.0.0"
+  ],
+  [
+    "StockFlow",
+    "Складской учёт: остатки, резервы, отгрузка, перемещения и инвентаризация с контролем конкурентных операций.",
+    "Warehouse management: inventory, reservations, shipments, transfers and stocktaking with concurrent-operation controls.",
+    "BPMN · ERD · OpenAPI · PostgreSQL",
+    "https://github.com/Siubhan/StockFlow",
+    "0.1.0"
+  ],
+  [
+    "PayFlow",
+    "Платёжный шлюз: авторизация, списание, частичные возвраты, идемпотентность, журнал и сверка с симулятором провайдера.",
+    "Payment gateway: authorisation, capture, partial refunds, idempotency, ledger and reconciliation with a simulated provider.",
+    "BPMN · ERD · OpenAPI · PostgreSQL",
+    "https://github.com/Siubhan/PayFlow",
+    "0.1.0"
+  ]
+];
 const projects=[
   [
     "01",
@@ -98,7 +124,7 @@ const courses = [
 <div class="stats"><div><strong>4+</strong><span data-ru="лет в ИТ" data-en="years in IT">лет в ИТ</span></div><div><strong>3</strong><span data-ru="диплома с отличием" data-en="honors diplomas">диплома с отличием</span></div><div><strong>2</strong><span data-ru="программы ДПО" data-en="professional training programs">программы ДПО</span></div><div><strong>B2</strong><span data-ru="английский" data-en="English">английский</span></div></div>
 <section id="portal"><p class="eyebrow">01 / CASE STUDY</p><h2 class="" data-ru="Корпоративный портал поликлиники" data-en="Internal portal for a dental clinic">Корпоративный портал поликлиники</h2><div class="study"><aside><strong>25–50</strong><p class="" data-ru="пользователей из всех подразделений головного учреждения" data-en="users across all departments at the main clinic">пользователей из всех подразделений головного учреждения</p><small>Python · Django · DRF · Bootstrap<br>PostgreSQL · Nginx · Windows Server</small></aside><div><p class="" data-ru="Внутренний портал для поиска актуальных регламентов, инструкций и контактов коллег. Общий календарь и уведомления помогают сотрудникам всех подразделений вовремя узнавать об изменениях." data-en="An internal portal for finding current policies, instructions and staff contacts. A shared calendar and notifications keep all departments up to date.">Внутренний портал для поиска актуальных регламентов, инструкций и контактов коллег. Общий календарь и уведомления помогают сотрудникам всех подразделений вовремя узнавать об изменениях.</p><p class="muted" data-ru="После запуска сотрудникам стало проще находить документы, а новым коллегам быстрее осваиваться на работе." data-en="After launch, staff found documents more easily and new colleagues settled in faster.">После запуска сотрудникам стало проще находить документы, а новым коллегам быстрее осваиваться на работе.</p></div></div></section><section><p class="eyebrow">02 / EXPERTISE</p><h2 data-ru="Компетенции" data-en="Expertise">Компетенции</h2><div class="skills">{skills.map(s=><article><small>{s[0]} /</small><h3 data-ru={s[1]} data-en={s[2]}>{s[1]}</h3><div class="tags">{s[3].map(t=><span>{t}</span>)}</div></article>)}</div></section>
 <section id="experience"><p class="eyebrow">03 / CAREER</p><h2 data-ru="Профессиональный опыт" data-en="Experience">Профессиональный опыт</h2><div class="timeline">{jobs.map(j=><article><time>{j[0]}</time><div><h3 data-ru={j[3]} data-en={j[4]}>{j[3]}</h3><p class="accent" data-ru={j[1]} data-en={j[2]}>{j[1]}</p><p data-ru={j[5]} data-en={j[6]}>{j[5]}</p></div></article>)}</div></section>
-<section id="projects"><p class="eyebrow">04 / SELECTED WORK</p><h2 data-ru="Проекты" data-en="Projects">Проекты</h2><div class="projects">{projects.map(p=><article><div class="cover"><span>{p[0]} / PROJECT</span><div class="symbol" aria-hidden="true">{p[7]}</div></div><div class="project-body"><h3>{p[1]}</h3><p data-ru={p[2]} data-en={p[3]}>{p[2]}</p><p class="muted" data-ru={p[4]} data-en={p[5]}>{p[4]}</p>{p[6]&&<a class="outline" href={p[6]} data-ru={p[6].includes("github.com")?"Код на GitHub ↗":"Открыть в Telegram ↗"} data-en={p[6].includes("github.com")?"View on GitHub ↗":"Open in Telegram ↗"}>{p[6].includes("github.com")?"Код на GitHub ↗":"Открыть в Telegram ↗"}</a>}</div></article>)}</div></section>
+<section id="projects"><p class="eyebrow">04 / SELECTED WORK</p><h2 data-ru="Проекты" data-en="Projects">Проекты</h2><h3 class="project-group" data-ru="Кейсы системного анализа" data-en="Systems analysis cases">Кейсы системного анализа</h3><div class="projects case-projects">{cases.map(c=><article><div class="project-body"><small class="case-version">v{c[5]}</small><h4>{c[0]}</h4><p data-ru={c[1]} data-en={c[2]}>{c[1]}</p><p class="muted">{c[3]}</p><a class="outline" href={c[4]} data-ru="Кейс на GitHub ↗" data-en="View case on GitHub ↗">Кейс на GitHub ↗</a></div></article>)}</div><h3 class="project-group other-projects" data-ru="Другие проекты" data-en="Other projects">Другие проекты</h3><div class="projects">{projects.map(p=><article><div class="cover"><span>{p[0]} / PROJECT</span><div class="symbol" aria-hidden="true">{p[7]}</div></div><div class="project-body"><h3>{p[1]}</h3><p data-ru={p[2]} data-en={p[3]}>{p[2]}</p><p class="muted" data-ru={p[4]} data-en={p[5]}>{p[4]}</p>{p[6]&&<a class="outline" href={p[6]} data-ru={p[6].includes("github.com")?"Код на GitHub ↗":"Открыть в Telegram ↗"} data-en={p[6].includes("github.com")?"View on GitHub ↗":"Open in Telegram ↗"}>{p[6].includes("github.com")?"Код на GitHub ↗":"Открыть в Telegram ↗"}</a>}</div></article>)}</div></section>
 <section id="education"><p class="eyebrow">05 / EDUCATION</p><h2 data-ru="Образование" data-en="Education">Образование</h2><div class="timeline">{education.map(e=><article><time>{e[0]}</time><div><div class="degree"><small data-ru={e[1]} data-en={e[2]}>{e[1]}</small><span class="honors" data-ru="Диплом с отличием" data-en="With honors">Диплом с отличием</span></div><h3 data-ru={e[3]} data-en={e[4]}>{e[3]}</h3><p data-ru={e[5]} data-en={e[6]}>{e[5]}</p><p class="muted" data-ru={theses[e[0]][0]} data-en={theses[e[0]][1]}>{theses[e[0]][0]}</p></div></article>)}</div></section>
 <section id="training"><p class="eyebrow">06 / PROFESSIONAL TRAINING</p><h2 class="" data-ru="Дополнительное профессиональное образование" data-en="Continuing professional education">Дополнительное профессиональное образование</h2><div class="timeline"><article><time datetime="2024">2024</time><div><small class="accent" data-ru="Профессиональная переподготовка" data-en="Professional retraining">Профессиональная переподготовка</small><h3 class="" data-ru="Аналитик данных: продвинутый уровень" data-en="Data Analyst: Advanced Level">Аналитик данных: продвинутый уровень</h3><p class="" data-ru="Дальневосточный федеральный университет" data-en="Far Eastern Federal University">Дальневосточный федеральный университет</p><p class="muted" data-ru="Квалификация «Специалист по большим данным» · 16.10.2023–01.08.2024" data-en="Qualification: Big Data Specialist · 16 Oct 2023 to 1 Aug 2024">Квалификация «Специалист по большим данным» · 16.10.2023–01.08.2024</p></div></article>
 <article><time datetime="2024">2024</time><div><small class="accent" data-ru="Повышение квалификации" data-en="Professional development">Повышение квалификации</small><h3 class="" data-ru="Использование искусственного интеллекта в работе преподавателя и исследователя" data-en="Using Artificial Intelligence in Teaching and Research">Использование искусственного интеллекта в работе преподавателя и исследователя</h3><p class="" data-ru="Национальный исследовательский Томский государственный университет" data-en="National Research Tomsk State University">Национальный исследовательский Томский государственный университет</p><p class="muted" data-ru="Удостоверение о повышении квалификации · 65 часов" data-en="Professional development certificate · 65 hours">Удостоверение о повышении квалификации · 65 часов</p></div></article>
@@ -196,6 +222,19 @@ section > .eyebrow { margin: 0 0 6px }
 .project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: var(--space) }
 .project-body .muted { font-size: 13px; margin-top: auto }
 .project-body a { margin-top: 4px }
+.project-group { margin: 0 0 8px; color: var(--muted); font-size: 15px }
+.other-projects { margin-top: 18px }
+.case-projects { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.case-projects h4 { margin: 3px 0 5px; font-size: 17px; line-height: 1.3 }
+.case-version { color: var(--accent); font-size: 12px; font-variant-numeric: tabular-nums }
+@media screen and (min-width: 621px) and (max-width: 860px) {
+  .case-projects { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media print {
+  .case-projects { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  .case-projects h4 { font-size: 12pt }
+  .project-group { font-size: 11pt; break-after: avoid }
+}
 .degree { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 6px }
 .degree small { min-width: 0; line-height: 1.3 }
 #training small { display: block; margin-bottom: 4px }
